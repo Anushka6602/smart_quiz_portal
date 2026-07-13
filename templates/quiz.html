@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Quiz | Smart Quiz Portal</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI,sans-serif;
+}
+
+body{
+background:#F5F9FF;
+}
+
+.header{
+background:#1E40AF;
+color:white;
+padding:18px;
+text-align:center;
+font-size:28px;
+font-weight:bold;
+}
+
+.container{
+
+width:80%;
+margin:30px auto;
+background:white;
+padding:30px;
+border-radius:15px;
+box-shadow:0 4px 10px rgba(0,0,0,.1);
+
+}
+
+.question{
+
+margin-bottom:30px;
+
+}
+
+.question h3{
+
+margin-bottom:15px;
+color:#1E40AF;
+
+}
+
+.option{
+
+margin:10px 0;
+
+}
+
+button{
+
+margin-top:20px;
+padding:12px 25px;
+background:#2563EB;
+color:white;
+border:none;
+border-radius:8px;
+font-size:16px;
+cursor:pointer;
+
+}
+
+button:hover{
+
+background:#1D4ED8;
+
+}
+.header{
+background:#1E40AF;
+color:white;
+padding:18px 35px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.header h1{
+font-size:28px;
+}
+
+.timer-box{
+background:white;
+color:#1E40AF;
+padding:10px 20px;
+border-radius:30px;
+font-size:20px;
+font-weight:bold;
+box-shadow:0 3px 8px rgba(0,0,0,.2);
+}
+.option label{
+    cursor: pointer;
+    display: block;
+    padding: 8px;
+}
+
+.option input{
+    margin-right: 10px;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<div class="header">
+
+Smart Quiz Portal
+<div class="timer-box">
+        ⏳ <span id="time">02:00</span>
+    </div>
+
+</div>
+
+<div class="container">
+
+<form action="/result" method="POST">
+
+{% for q in questions %}
+
+<div class="question">
+
+<h3>
+
+Q{{loop.index}}.
+{{q.question}}
+
+</h3>
+
+<div class="option">
+<label>
+    <input type="radio"
+name="q{{loop.index0}}"
+value="{{q.option1}}">
+
+{{q.option1}}
+</label>    
+</div>
+
+<div class="option">
+<label>
+    <input type="radio"
+name="q{{loop.index0}}"
+value="{{q.option2}}">
+
+{{q.option2}}
+</label>
+</div>
+
+<div class="option">
+<label>
+    <input type="radio"
+name="q{{loop.index0}}"
+value="{{q.option3}}">
+
+{{q.option3}}
+</label>
+</div>
+
+<div class="option">
+<label><input type="radio"
+name="q{{loop.index0}}"
+value="{{q.option4}}">
+
+{{q.option4}}
+</label>
+</div>
+
+</div>
+
+{% endfor %}
+
+<button type="submit">
+
+Submit Quiz
+
+</button>
+
+</form>
+
+</div>
+
+<script>
+
+let totalSeconds = 120;
+
+function updateTimer(){
+
+let minutes = Math.floor(totalSeconds / 60);
+let seconds = totalSeconds % 60;
+
+document.getElementById("time").innerHTML =
+String(minutes).padStart(2,"0") + ":" +
+String(seconds).padStart(2,"0");
+
+if(totalSeconds <= 30){
+document.querySelector(".timer-box").style.background="#EF4444";
+document.querySelector(".timer-box").style.color="white";
+}
+
+if(totalSeconds == 0){
+
+alert("⏰ Time is Over! Quiz Submitted.");
+document.forms[0].submit();
+
+}else{
+
+totalSeconds--;
+setTimeout(updateTimer,1000);
+
+}
+
+}
+
+updateTimer();
+
+</script>
+
+</body>
+</html>

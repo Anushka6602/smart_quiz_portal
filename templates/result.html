@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Quiz Result</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI,sans-serif;
+}
+
+body{
+background:#F5F9FF;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.result{
+
+width:450px;
+
+background:white;
+
+padding:35px;
+
+border-radius:15px;
+
+text-align:center;
+
+box-shadow:0 4px 10px rgba(0,0,0,.1);
+
+}
+
+h1{
+
+color:#1E40AF;
+margin-bottom:20px;
+
+}
+
+h2{
+
+margin:15px 0;
+
+}
+
+p{
+
+font-size:20px;
+margin:12px;
+
+}
+
+.pass{
+
+color:green;
+font-weight:bold;
+
+}
+
+.fail{
+
+color:red;
+font-weight:bold;
+
+}
+
+a{
+
+display:inline-block;
+
+margin-top:20px;
+
+background:#2563EB;
+
+color:white;
+
+padding:12px 22px;
+
+text-decoration:none;
+
+border-radius:8px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="result">
+
+<h1>Quiz Result</h1>
+
+<p><b>Score :</b> {{score}} / {{total}}</p>
+
+<p><b>Percentage :</b> {{percentage}}%</p>
+
+{% if status=="PASS" %}
+
+<h2 class="pass">Congratulations! You Passed 🎉</h2>
+
+{% else %}
+
+<h2 class="fail">Better Luck Next Time!</h2>
+
+{% endif %}
+
+<a href="/">Go Home</a>
+
+</div>
+
+</body>
+
+</html>

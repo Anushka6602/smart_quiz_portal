@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Smart Quiz Portal</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:#F5F9FF;
+overflow-x:hidden;
+}
+
+/* Header */
+
+header{
+
+width:100%;
+height:80px;
+background:linear-gradient(90deg,#1E40AF,#2563EB);
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:0 60px;
+box-shadow:0 4px 15px rgba(0,0,0,.15);
+
+animation:top .8s;
+
+}
+
+.logo{
+
+color:white;
+font-size:32px;
+font-weight:bold;
+
+}
+
+nav a{
+
+text-decoration:none;
+color:white;
+margin-left:35px;
+font-size:18px;
+transition:.3s;
+
+}
+
+nav a:hover{
+
+color:#FFD54F;
+
+}
+
+/* Hero */
+
+.hero{
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:70px;
+
+}
+
+.left{
+
+width:50%;
+
+animation:left .9s;
+
+}
+
+.left h1{
+
+font-size:52px;
+color:#1F2937;
+margin-bottom:20px;
+
+}
+
+.left span{
+
+color:#2563EB;
+
+}
+
+.left p{
+
+font-size:19px;
+line-height:32px;
+color:#555;
+margin-bottom:35px;
+
+}
+
+.btn{
+
+display:inline-block;
+padding:14px 30px;
+background:#2563EB;
+color:white;
+text-decoration:none;
+border-radius:10px;
+margin-right:15px;
+transition:.3s;
+
+}
+
+.btn:hover{
+
+background:#1D4ED8;
+transform:translateY(-3px);
+
+}
+
+/* Right Side */
+
+.right{
+
+width:40%;
+display:flex;
+justify-content:center;
+
+}
+
+.book{
+
+width:320px;
+height:320px;
+border-radius:50%;
+background:white;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+font-size:130px;
+
+box-shadow:0 10px 30px rgba(37,99,235,.2);
+
+animation:float 3s infinite;
+
+}
+
+/* Animation */
+
+@keyframes float{
+
+0%{transform:translateY(0);}
+50%{transform:translateY(-10px);}
+100%{transform:translateY(0);}
+
+}
+
+@keyframes left{
+
+from{
+opacity:0;
+transform:translateX(-50px);
+}
+
+to{
+opacity:1;
+transform:translateX(0);
+}
+
+}
+
+@keyframes top{
+
+from{
+opacity:0;
+transform:translateY(-50px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+
+📘 Smart Quiz Portal
+
+</div>
+
+<nav>
+
+<a href="/">Home</a>
+
+<a href="/student">Student</a>
+
+<a href="/admin">Admin</a>
+
+</nav>
+
+</header>
+
+<section class="hero">
+
+<div class="left">
+
+<h1>
+
+Welcome to
+
+<span>Smart Quiz Portal</span>
+
+</h1>
+
+<p>
+
+Test your knowledge with interactive quizzes.
+Manage questions easily and track your performance in a simple and smart way.
+
+</p>
+
+<a href="/student" class="btn">
+
+Student Login
+
+</a>
+
+<a href="/admin" class="btn">
+
+Admin Login
+
+</a>
+
+</div>
+
+<div class="right">
+
+<div class="book">
+
+📖
+
+</div>
+
+</div>
+
+</section>
+<!-- Features Section -->
+
+<section class="features">
+
+    <div class="card">
+
+        <div class="icon">📚</div>
+
+        <h2>Learn</h2>
+
+        <p>
+            Improve your knowledge with interactive quizzes and smart practice sessions.
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <div class="icon">📝</div>
+
+        <h2>Practice</h2>
+
+        <p>
+            Attempt multiple quizzes and prepare for exams with confidence.
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <div class="icon">🏆</div>
+
+        <h2>Achieve</h2>
+
+        <p>
+            Track your performance and improve your score every day.
+        </p>
+
+    </div>
+
+</section>
+
+<footer>
+
+<p>© 2026 Smart Quiz Portal | Developed by Anuradha Gupta</p>
+
+</footer>
+
+<style>
+
+/* Features */
+
+.features{
+
+width:90%;
+margin:20px auto 60px;
+display:flex;
+justify-content:space-between;
+gap:25px;
+
+}
+
+.card{
+
+background:white;
+width:32%;
+padding:30px;
+border-radius:18px;
+text-align:center;
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+transition:.4s;
+
+animation:up .8s;
+
+}
+
+.card:hover{
+
+transform:translateY(-10px);
+
+box-shadow:0 20px 35px rgba(37,99,235,.15);
+
+}
+
+.icon{
+
+font-size:55px;
+margin-bottom:15px;
+
+}
+
+.card h2{
+
+color:#1E40AF;
+margin-bottom:15px;
+
+}
+
+.card p{
+
+color:#666;
+line-height:28px;
+
+}
+
+/* Footer */
+
+footer{
+
+background:#1E40AF;
+
+color:white;
+
+text-align:center;
+
+padding:18px;
+
+margin-top:40px;
+
+}
+
+/* Animation */
+
+@keyframes up{
+
+from{
+
+opacity:0;
+transform:translateY(40px);
+
+}
+
+to{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+}
+
+</style>
+
+</body>
+</html>
